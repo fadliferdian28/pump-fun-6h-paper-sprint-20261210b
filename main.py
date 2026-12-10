@@ -112,7 +112,7 @@ LAST_TIME = None
 
 def _buy_cap_lamports(state, mint):
     """Per-reply buy cap on this mint, with a small margin for our own flow."""
-    return (state.maxBuyLamports(mint) * 97) // 100
+    return (state.max_buy_lamports(mint) * 97) // 100
 
 
 def _manage_positions(state, batch):
@@ -172,7 +172,7 @@ def _manage_positions(state, batch):
 
     orders = []
     cap = state.hello["caps"]["max_orders_per_batch"]
-    tx = state.txFeeLamports()
+    tx = state.tx_fee_lamports()
     marks = {m["mint"]: m for m in batch["marks"]}
     pending_mints = {p.order["mint"] for p in state.pending.values()}
 
@@ -219,7 +219,7 @@ def _manage_positions(state, batch):
         amount = min(tranche, max_pos - t["committed"], _buy_cap_lamports(state, mint))
         if amount < int(MIN_BUY_SOL * LAMPORTS):
             continue
-        if state.freeCashLamports() - amount - tx < 0:
+        if state.free_cash_lamports() - amount - tx < 0:
             continue
         orders.append({"side": "buy", "mint": mint, "quote_lamports": amount,
                        "max_slippage_bps": BUY_SLIP_BPS})
@@ -302,7 +302,7 @@ def on_batch(state, batch):
 
     # 3. New entries on coins that traded this batch.
     entries = 0
-    open_count = state.committedPositionCount()
+    open_count = state.committed_position_count()
     weak_open = sum(1 for m in state.positions if not _tape(m)["strong"])
     for mint in touched:
         if len(orders) >= cap or entries >= MAX_ENTRIES_PER_BATCH:
@@ -322,7 +322,7 @@ def on_batch(state, batch):
         amount = min(tranche, max_pos, _buy_cap_lamports(state, mint))
         if amount < int(MIN_BUY_SOL * LAMPORTS):
             continue
-        if state.freeCashLamports() - amount - tx < 0:
+        if state.free_cash_lamports() - amount - tx < 0:
             continue
         orders.append({"side": "buy", "mint": mint, "quote_lamports": amount,
                        "max_slippage_bps": BUY_SLIP_BPS})
@@ -364,7 +364,7 @@ def on_batch(state, batch):
                     continue
                 if curve.real_quote_reserves / LAMPORTS < PROBE_SOL * 150:
                     continue
-                if state.freeCashLamports() - int(PROBE_SOL * LAMPORTS) - 2 * tx < 0:
+                if state.free_cash_lamports() - int(PROBE_SOL * LAMPORTS) - 2 * tx < 0:
                     break
                 orders.append({"side": "buy", "mint": mint,
                                "quote_lamports": int(PROBE_SOL * LAMPORTS),
