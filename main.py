@@ -40,9 +40,9 @@ MAX_DEV_BUY_SOL = 2.5    # creator's own buys in the create slot, at most
 MAX_BUYERS = 3           # distinct non-creator buyers before entry, at most
 SKIP_DEV_SOLD = True     # skip the coin when the creator sold before entry
 BUY_SLIP_BPS = 10000     # slippage allowed on buys
-TP_BPS = 1000            # exit once worth this much over cost (+10%)
-SL_BPS = 800             # exit once worth this much under cost (-8%)
-MAX_HOLD = 8             # exit after holding this many slots
+TP_BPS = 2500            # exit once worth this much over cost (+25%)
+SL_BPS = 1000            # exit once worth this much under cost (-10%)
+MAX_HOLD = 15            # exit after holding this many slots
 EXIT_ON_DEV_SELL = True  # exit when the creator sells while we hold
 
 # --- per-coin book ---
